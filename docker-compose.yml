@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: myshop_web
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+    networks:
+      - myshop_network
+
+  db:
+    image: mysql:8.0
+    container_name: myshop_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: shop_db
+      MYSQL_USER: shop_user
+      MYSQL_PASSWORD: shop_pass
+    volumes:
+      - shop_data:/var/lib/mysql
+    
+    networks:
+      - myshop_network
+
+volumes:
+  shop_data:
+
+networks:
+  myshop_network:
+    driver: bridge
