@@ -30,7 +30,7 @@ jobs:
     env:
       DEBUG: 0
       SECRET_KEY: ${{ secrets.DOCKERIZE_PROJECT_SECRET_KEY }}
-    DATABASE_URL: mysql://${{ secrets.MYSQL_USER }}:${{ secrets.MYSQL_PASSWORD }}@127.0.0.1:3306/${{ secrets.MYSQL_DB }}
+      DATABASE_URL: mysql://${{ secrets.MYSQL_USER }}:${{ secrets.MYSQL_PASSWORD }}@127.0.0.1:3306/${{ secrets.MYSQL_DB }}
 
     steps:
       - name: Checkout code
